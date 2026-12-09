@@ -1,0 +1,159 @@
+[
+  {
+    "updatedAt": "2026-11-09T15:45:33.458Z",
+    "createdAt": "2026-11-09T15:45:33.458Z",
+    "id": "relaydemo001",
+    "name": "Relay local — falha, retry e idempotência",
+    "active": false,
+    "isArchived": false,
+    "nodes": [
+      {
+        "parameters": {},
+        "id": "10111213-1111-4111-8111-111111111111",
+        "name": "Entrada manual",
+        "type": "n8n-nodes-base.manualTrigger",
+        "typeVersion": 1,
+        "position": [
+          0,
+          0
+        ]
+      },
+      {
+        "parameters": {
+          "command": "python3 \"$AUTOMACAO_DIR/relay.py\" --db \"$AUTOMACAO_DB\" --id exemplo-001 --item livro --fail-until 1"
+        },
+        "id": "20212223-2222-4222-8222-222222222222",
+        "name": "Entrada e falha local",
+        "type": "n8n-nodes-base.executeCommand",
+        "typeVersion": 1,
+        "position": [
+          240,
+          0
+        ],
+        "retryOnFail": true,
+        "maxTries": 3,
+        "waitBetweenTries": 1000
+      },
+      {
+        "parameters": {
+          "command": "python3 \"$AUTOMACAO_DIR/relay.py\" --db \"$AUTOMACAO_DB\" --consume --duration 2"
+        },
+        "id": "30313233-3333-4333-8333-333333333333",
+        "name": "Consumidor geral da fila",
+        "type": "n8n-nodes-base.executeCommand",
+        "typeVersion": 1,
+        "position": [
+          480,
+          0
+        ],
+        "retryOnFail": true,
+        "maxTries": 3,
+        "waitBetweenTries": 1000
+      },
+      {
+        "parameters": {
+          "command": "python3 \"$AUTOMACAO_DIR/relay.py\" --db \"$AUTOMACAO_DB\" --id exemplo-001 --item livro --fail-until 1"
+        },
+        "id": "40414243-4444-4444-8444-444444444444",
+        "name": "Entrega duplicada",
+        "type": "n8n-nodes-base.executeCommand",
+        "typeVersion": 1,
+        "position": [
+          720,
+          0
+        ],
+        "retryOnFail": true,
+        "maxTries": 3,
+        "waitBetweenTries": 1000
+      },
+      {
+        "parameters": {
+          "rule": {
+            "interval": [
+              {
+                "field": "minutes",
+                "minutesInterval": 1
+              }
+            ]
+          }
+        },
+        "id": "50515253-5555-4555-8555-555555555555",
+        "name": "Agendamento consumidor",
+        "type": "n8n-nodes-base.scheduleTrigger",
+        "typeVersion": 1.2,
+        "position": [
+          240,
+          240
+        ]
+      },
+      {
+        "parameters": {
+          "command": "python3 \"$AUTOMACAO_DIR/relay.py\" --db \"$AUTOMACAO_DB\" --consume --duration 2"
+        },
+        "id": "60616263-6666-4666-8666-666666666666",
+        "name": "Consumidor agendado",
+        "type": "n8n-nodes-base.executeCommand",
+        "typeVersion": 1,
+        "position": [480, 240],
+        "retryOnFail": true,
+        "maxTries": 3,
+        "waitBetweenTries": 1000
+      }
+    ],
+    "connections": {
+      "Entrada manual": {
+        "main": [
+          [
+            {
+              "node": "Entrada e falha local",
+              "type": "main",
+              "index": 0
+            }
+          ]
+        ]
+      },
+      "Entrada e falha local": {
+        "main": [
+          [
+            {
+              "node": "Consumidor geral da fila",
+              "type": "main",
+              "index": 0
+            }
+          ]
+        ]
+      },
+      "Consumidor geral da fila": {
+        "main": [
+          [
+            {
+              "node": "Entrega duplicada",
+              "type": "main",
+              "index": 0
+            }
+          ]
+        ]
+      },
+      "Agendamento consumidor": {
+        "main": [
+          [
+            {
+              "node": "Consumidor agendado",
+              "type": "main",
+              "index": 0
+            }
+          ]
+        ]
+      }
+    },
+    "settings": {
+      "executionOrder": "v1"
+    },
+    "staticData": null,
+    "meta": null,
+    "pinData": {},
+    "versionId": null,
+    "triggerCount": 0,
+    "tags": []
+  }
+]

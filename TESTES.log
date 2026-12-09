@@ -1,0 +1,26 @@
+test_conflicting_payload_rejected (test_relay.RelayTest.test_conflicting_payload_rejected) ... ok
+test_non_book_classification (test_relay.RelayTest.test_non_book_classification) ... ok
+test_retry_duplicate_and_failure_queue (test_relay.RelayTest.test_retry_duplicate_and_failure_queue) ... ok
+test_consumer_recovers_pending_without_calling_original_id (test_r2.QueueTest.test_consumer_recovers_pending_without_calling_original_id) ... ok
+test_exhaustion_is_not_reprocessed (test_r2.QueueTest.test_exhaustion_is_not_reprocessed) ... ok
+test_real_sqlite_lock_recovers_automatically (test_r2.QueueTest.test_real_sqlite_lock_recovers_automatically) ... {"sqlite_retry": 1, "delay": 0.1}
+{"sqlite_retry": 2, "delay": 0.2}
+ok
+test_concurrent_consumers (test_integration_r2.RealProcesses.test_concurrent_consumers) ... {"sqlite_retry": 1, "delay": 0.1}
+{"sqlite_retry": 1, "delay": 0.1}
+ok
+test_due_delay_and_exhaustion (test_integration_r2.RealProcesses.test_due_delay_and_exhaustion) ... FAIL
+test_interrupt_consumer_then_restart (test_integration_r2.RealProcesses.test_interrupt_consumer_then_restart) ... ok
+
+======================================================================
+FAIL: test_due_delay_and_exhaustion (test_integration_r2.RealProcesses.test_due_delay_and_exhaustion)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "./test_integration_r2.py", line 30, in test_due_delay_and_exhaustion
+    self.assertIsNone(relay.consume(db,base_delay=.1))
+AssertionError: {'id': 'x', 'status': 'exhausted', 'category': 'leitura', 'attempt': 3} is not None
+
+----------------------------------------------------------------------
+Ran 9 tests in 5.513s
+
+FAILED (failures=1)
