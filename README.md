@@ -1,5 +1,7 @@
 # Automação local com n8n e SQLite
 
+[![testes](https://github.com/MarcusFernando/automacao-n8n-sqlite/actions/workflows/testes.yml/badge.svg?branch=main)](https://github.com/MarcusFernando/automacao-n8n-sqlite/actions/workflows/testes.yml)
+
 Demonstração com dados fictícios e avisos simulados; sem envio externo.
 
 O workflow chama relay.py via Execute Command; há gatilho manual e consumidor agendado. Retry limitado, fila e idempotência são locais ao SQLite, não garantem exatamente-uma-vez externo. Antes do primeiro commit a entrada não é persistida: o emissor precisa conservar e reenviar o mesmo ID e conteúdo. Não houve teste de perda de energia, crash durante commit ou migração; use banco novo. Não use em produção.
